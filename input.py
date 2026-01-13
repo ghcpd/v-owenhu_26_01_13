@@ -1,42 +1,32 @@
 import os
-import pandas as pd
-from Crypto.Cipher import AES
-from lxml import etree
-from PIL import Image
-import pysftp
+import json
+import requests
+import jwt
+import rsa
+import dateutil.parser
+import distutils.util
 
-class DataProcessor:
-    def __init__(self, key):
-        self.key = key.ljust(16)[:16].encode('utf-8')
+class LocalDataManager:
+    def __init__(self):
+        self.jwt_handler = jwt
 
-    def decrypt_config(self, encrypted_path):
-        cipher = AES.new(self.key, AES.MODE_ECB)
-        with open(encrypted_path, 'rb') as f:
-            data = f.read()
-        return cipher.decrypt(data)
+    def process_token(self, token):
+        print(f"Using rsa library version: {rsa.__version__}")
+        return self.jwt_handler.decode(token, verify=False)
 
-    def parse_xml_config(self, xml_content):
-        parser = etree.XMLParser(resolve_entities=True)
-        root = etree.fromstring(xml_content, parser=parser)
-        return root.find('image_path').text
+    def fetch_metadata(self, url):
+        response = requests.get(url, allow_redirects=True)
+        return response.json()
 
-    def process_image(self, img_path):
-        with Image.open(img_path) as img:
-            print(f"Processing image with format: {img.format}")
-            return img.size
+    def check_legacy_status(self, val):
+        return distutils.util.strtobool(val)
 
-    def legacy_log_transfer(self):
-        try:
-            conn = pysftp.Connection(host='localhost', username='internal')
-            conn.close()
-        except Exception as e:
-            pass
+    def parse_timestamp(self, ts_str):
+        return dateutil.parser.parse(ts_str)
 
 def main():
-    df = pd.DataFrame({'status': ['initialized']})
-    print(f"Pandas version: {pd.__version__}")
-    processor = DataProcessor("secret_key_123")
-    print("System initialized.")
+    manager = LocalDataManager()
+    print("CLI Data Tool Started.")
 
 if __name__ == "__main__":
     main()
