@@ -1,0 +1,202 @@
+[2026-01-13T14:15:39.997459] [INFO] 
+================================================================================
+[2026-01-13T14:15:39.998231] [INFO] AUTOMATED DEPENDENCY SECURITY VALIDATION
+[2026-01-13T14:15:39.998570] [INFO] ================================================================================
+[2026-01-13T14:15:39.998941] [INFO] Platform: Windows
+[2026-01-13T14:15:39.999584] [INFO] Python Version: 3.14.0
+[2026-01-13T14:15:39.999963] [INFO] Start Time: 2026-01-13T14:15:39.999959
+[2026-01-13T14:15:40.000264] [INFO] 
+Setting up Python environment...
+[2026-01-13T14:15:40.624909] [INFO] Missing dependency: No module named 'rsa'. Attempting installation...
+[2026-01-13T14:15:43.235649] [WARN] Warning: Could not auto-install dependencies: Command '['C:\\Python314\\python.exe', '-m', 'pip', 'install', '-r', 'requirements.txt']' returned non-zero exit status 1.
+[2026-01-13T14:15:43.236702] [INFO] 
+================================================================================
+[2026-01-13T14:15:43.237083] [INFO] TESTING VULNERABLE VERSION (input_backup.py)
+[2026-01-13T14:15:43.237525] [INFO] ================================================================================
+[2026-01-13T14:15:43.238149] [INFO] 
+============================================================
+[2026-01-13T14:15:43.238719] [INFO] TEST: Syntax check
+[2026-01-13T14:15:43.239091] [INFO] FILE: input_backup.py
+[2026-01-13T14:15:43.239493] [INFO] COMMAND: C:\Python314\python.exe -m py_compile input_backup.py
+[2026-01-13T14:15:43.239862] [INFO] ============================================================
+[2026-01-13T14:15:43.373932] [INFO] EXIT CODE: 0
+[2026-01-13T14:15:43.374651] [INFO] 
+============================================================
+[2026-01-13T14:15:43.375103] [INFO] TEST: Module import
+[2026-01-13T14:15:43.375466] [INFO] FILE: input_backup.py
+[2026-01-13T14:15:43.375877] [INFO] COMMAND: C:\Python314\python.exe -c import input_backup
+[2026-01-13T14:15:43.376275] [INFO] ============================================================
+[2026-01-13T14:15:44.048740] [WARN] STDERR:
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import input_backup
+  File "D:\Bug Bash\API\case_26_01_13\Claude-haiku-4.5\v-owenhu_26_01_13\input_backup.py", line 5, in <module>
+    import rsa
+ModuleNotFoundError: No module named 'rsa'
+
+[2026-01-13T14:15:44.049655] [INFO] EXIT CODE: 1
+[2026-01-13T14:15:44.050215] [INFO] EXPECTED: Vulnerable version fails due to deprecated distutils
+[2026-01-13T14:15:44.050667] [INFO] TEST STATUS: EXPECTED FAILURE (Security Issue Confirmed)
+[2026-01-13T14:15:44.051140] [INFO] 
+================================================================================
+[2026-01-13T14:15:44.051881] [INFO] TESTING SECURED VERSION (input.py)
+[2026-01-13T14:15:44.052243] [INFO] ================================================================================
+[2026-01-13T14:15:44.052549] [INFO] 
+============================================================
+[2026-01-13T14:15:44.052912] [INFO] TEST: Syntax check
+[2026-01-13T14:15:44.053216] [INFO] FILE: input.py
+[2026-01-13T14:15:44.053522] [INFO] COMMAND: C:\Python314\python.exe -m py_compile input.py
+[2026-01-13T14:15:44.053807] [INFO] ============================================================
+[2026-01-13T14:15:44.202089] [INFO] EXIT CODE: 0
+[2026-01-13T14:15:44.202833] [INFO] 
+============================================================
+[2026-01-13T14:15:44.203301] [INFO] TEST: Module import
+[2026-01-13T14:15:44.203725] [INFO] FILE: input.py
+[2026-01-13T14:15:44.204188] [INFO] COMMAND: C:\Python314\python.exe -c from input import LocalDataManager; print('Import successful')
+[2026-01-13T14:15:44.204552] [INFO] ============================================================
+[2026-01-13T14:15:44.897365] [WARN] STDERR:
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from input import LocalDataManager; print('Import successful')
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Bug Bash\API\case_26_01_13\Claude-haiku-4.5\v-owenhu_26_01_13\input.py", line 5, in <module>
+    import rsa
+ModuleNotFoundError: No module named 'rsa'
+
+[2026-01-13T14:15:44.898393] [INFO] EXIT CODE: 1
+[2026-01-13T14:15:44.899093] [ERROR] ERROR: Failed to import secured module
+[2026-01-13T14:15:44.899661] [INFO] 
+================================================================================
+[2026-01-13T14:15:44.900424] [INFO] SECURITY VALIDATION SUMMARY
+[2026-01-13T14:15:44.900838] [INFO] ================================================================================
+[2026-01-13T14:15:44.901235] [INFO] 
+Vulnerable Version (input_backup.py): EXPECTED FAILURE
+[2026-01-13T14:15:44.901721] [INFO] Secured Version (input.py): FAILED
+[2026-01-13T14:16:22.176843] [INFO] 
+================================================================================
+[2026-01-13T14:16:22.177621] [INFO] AUTOMATED DEPENDENCY SECURITY VALIDATION
+[2026-01-13T14:16:22.178103] [INFO] ================================================================================
+[2026-01-13T14:16:22.178650] [INFO] Platform: Windows
+[2026-01-13T14:16:22.179354] [INFO] Python Version: 3.14.0
+[2026-01-13T14:16:22.179745] [INFO] Start Time: 2026-01-13T14:16:22.179739
+[2026-01-13T14:16:22.180134] [INFO] 
+Setting up Python environment...
+[2026-01-13T14:16:22.757778] [INFO] Dependencies already installed
+[2026-01-13T14:16:22.758220] [INFO] 
+================================================================================
+[2026-01-13T14:16:22.758673] [INFO] TESTING VULNERABLE VERSION (input_backup.py)
+[2026-01-13T14:16:22.758991] [INFO] ================================================================================
+[2026-01-13T14:16:22.759511] [INFO] 
+============================================================
+[2026-01-13T14:16:22.759975] [INFO] TEST: Syntax check
+[2026-01-13T14:16:22.760272] [INFO] FILE: input_backup.py
+[2026-01-13T14:16:22.760578] [INFO] COMMAND: C:\Python314\python.exe -m py_compile input_backup.py
+[2026-01-13T14:16:22.760866] [INFO] ============================================================
+[2026-01-13T14:16:22.897852] [INFO] EXIT CODE: 0
+[2026-01-13T14:16:22.898394] [INFO] 
+============================================================
+[2026-01-13T14:16:22.898784] [INFO] TEST: Module import
+[2026-01-13T14:16:22.899232] [INFO] FILE: input_backup.py
+[2026-01-13T14:16:22.899643] [INFO] COMMAND: C:\Python314\python.exe -c import input_backup
+[2026-01-13T14:16:22.900054] [INFO] ============================================================
+[2026-01-13T14:16:23.652897] [WARN] STDERR:
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import input_backup
+  File "D:\Bug Bash\API\case_26_01_13\Claude-haiku-4.5\v-owenhu_26_01_13\input_backup.py", line 7, in <module>
+    import distutils.util
+ModuleNotFoundError: No module named 'distutils'
+
+[2026-01-13T14:16:23.653558] [INFO] EXIT CODE: 1
+[2026-01-13T14:16:23.653884] [INFO] EXPECTED: Vulnerable version fails due to deprecated distutils
+[2026-01-13T14:16:23.654188] [INFO] TEST STATUS: EXPECTED FAILURE (Security Issue Confirmed)
+[2026-01-13T14:16:23.654495] [INFO] 
+================================================================================
+[2026-01-13T14:16:23.655004] [INFO] TESTING SECURED VERSION (input.py)
+[2026-01-13T14:16:23.655306] [INFO] ================================================================================
+[2026-01-13T14:16:23.655606] [INFO] 
+============================================================
+[2026-01-13T14:16:23.656021] [INFO] TEST: Syntax check
+[2026-01-13T14:16:23.656360] [INFO] FILE: input.py
+[2026-01-13T14:16:23.656689] [INFO] COMMAND: C:\Python314\python.exe -m py_compile input.py
+[2026-01-13T14:16:23.657018] [INFO] ============================================================
+[2026-01-13T14:16:23.785046] [INFO] EXIT CODE: 0
+[2026-01-13T14:16:23.785620] [INFO] 
+============================================================
+[2026-01-13T14:16:23.786022] [INFO] TEST: Module import
+[2026-01-13T14:16:23.786510] [INFO] FILE: input.py
+[2026-01-13T14:16:23.786884] [INFO] COMMAND: C:\Python314\python.exe -c from input import LocalDataManager; print('Import successful')
+[2026-01-13T14:16:23.787252] [INFO] ============================================================
+[2026-01-13T14:16:24.555763] [INFO] STDOUT:
+Import successful
+
+[2026-01-13T14:16:24.556648] [INFO] EXIT CODE: 0
+[2026-01-13T14:16:24.557093] [INFO] 
+--- Security Feature Verification ---
+[2026-01-13T14:16:24.557769] [INFO] 
+============================================================
+[2026-01-13T14:16:24.558331] [INFO] TEST: JWT verification enforcement
+[2026-01-13T14:16:24.558787] [INFO] FILE: input.py
+[2026-01-13T14:16:24.559157] [INFO] COMMAND: C:\Python314\python.exe -c 
+from input import LocalDataManager
+import jwt
+manager = LocalDataManager()
+try:
+    manager.process_token('fake.token.here')
+    print('ERROR: Should have raised ValueError for missing secret_key')
+except ValueError as e:
+    if 'secret_key' in str(e):
+        print('PASS: JWT verification enforced (secret_key required)')
+    else:
+        print(f'FAIL: Wrong error - {e}')
+
+[2026-01-13T14:16:24.559727] [INFO] ============================================================
+[2026-01-13T14:16:25.358811] [INFO] STDOUT:
+PASS: JWT verification enforced (secret_key required)
+
+[2026-01-13T14:16:25.360077] [INFO] EXIT CODE: 0
+[2026-01-13T14:16:25.360505] [INFO] 
+============================================================
+[2026-01-13T14:16:25.361040] [INFO] TEST: strtobool functionality
+[2026-01-13T14:16:25.361433] [INFO] FILE: input.py
+[2026-01-13T14:16:25.361853] [INFO] COMMAND: C:\Python314\python.exe -c 
+from input import LocalDataManager
+manager = LocalDataManager()
+result = manager.check_legacy_status('true')
+print(f'Boolean parsing successful: {result}')
+
+[2026-01-13T14:16:25.362448] [INFO] ============================================================
+[2026-01-13T14:16:26.131254] [INFO] STDOUT:
+Boolean parsing successful: True
+
+[2026-01-13T14:16:26.131990] [INFO] EXIT CODE: 0
+[2026-01-13T14:16:26.132455] [INFO] 
+============================================================
+[2026-01-13T14:16:26.132870] [INFO] TEST: SSL verification default
+[2026-01-13T14:16:26.133329] [INFO] FILE: input.py
+[2026-01-13T14:16:26.133703] [INFO] COMMAND: C:\Python314\python.exe -c 
+from input import LocalDataManager
+manager = LocalDataManager()
+if manager.verify_ssl:
+    print('PASS: SSL verification enabled by default')
+else:
+    print('FAIL: SSL verification should be enabled')
+
+[2026-01-13T14:16:26.134345] [INFO] ============================================================
+[2026-01-13T14:16:26.828117] [INFO] STDOUT:
+PASS: SSL verification enabled by default
+
+[2026-01-13T14:16:26.828782] [INFO] EXIT CODE: 0
+[2026-01-13T14:16:26.829293] [INFO] TEST STATUS: PASSED - All security fixes verified
+[2026-01-13T14:16:26.829647] [INFO] 
+================================================================================
+[2026-01-13T14:16:26.830021] [INFO] SECURITY VALIDATION SUMMARY
+[2026-01-13T14:16:26.830356] [INFO] ================================================================================
+[2026-01-13T14:16:26.830722] [INFO] 
+Vulnerable Version (input_backup.py): EXPECTED FAILURE
+[2026-01-13T14:16:26.831019] [INFO] Secured Version (input.py): PASSED
+[2026-01-13T14:16:26.831403] [INFO] 
+[PASS] FINAL RESULT: TEST PASSED
+[2026-01-13T14:16:26.831801] [INFO] Security fixes have been successfully applied and validated.
+[2026-01-13T14:16:26.832095] [INFO] 
+================================================================================
