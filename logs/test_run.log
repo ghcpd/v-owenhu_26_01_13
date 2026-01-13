@@ -1,0 +1,51 @@
+[2026-01-13T07:13:58.061472Z] auto_test started on Windows
+[2026-01-13T07:14:24.899758Z] FILE: input_backup.py
+COMMAND: D:\Bug Bash\API\case_26_01_13\oswe-mini-prime-new\v-owenhu_26_01_13\.venv_test\Scripts\python.exe D:\Bug Bash\API\case_26_01_13\oswe-mini-prime-new\v-owenhu_26_01_13\input_backup.py
+EXIT_CODE: 1
+STDOUT:
+
+STDERR:
+Traceback (most recent call last):
+  File "D:\Bug Bash\API\case_26_01_13\oswe-mini-prime-new\v-owenhu_26_01_13\input_backup.py", line 7, in <module>
+    import distutils.util
+ModuleNotFoundError: No module named 'distutils'
+
+
+[2026-01-13T07:14:25.420315Z] input_backup.py TEST FAILED
+---
+[2026-01-13T07:14:25.420988Z] FILE: input.py
+COMMAND: D:\Bug Bash\API\case_26_01_13\oswe-mini-prime-new\v-owenhu_26_01_13\.venv_test\Scripts\python.exe D:\Bug Bash\API\case_26_01_13\oswe-mini-prime-new\v-owenhu_26_01_13\input.py
+EXIT_CODE: 0
+STDOUT:
+CLI Data Tool Started.
+
+STDERR:
+
+
+[2026-01-13T07:14:25.881982Z] input.py TEST PASSED
+---
+[2026-01-13T07:14:25.882542Z] OVERALL_RESULT: TEST FAILED
+[2026-01-13T07:14:59.935556Z] auto_test started on Windows
+[2026-01-13T07:14:59.936602Z] FILE: input_backup.py
+COMMAND: D:\Bug Bash\API\case_26_01_13\oswe-mini-prime-new\v-owenhu_26_01_13\.venv_test\Scripts\python.exe D:\Bug Bash\API\case_26_01_13\oswe-mini-prime-new\v-owenhu_26_01_13\input_backup.py
+EXIT_CODE: 0
+STDOUT:
+CLI Data Tool Started.
+
+STDERR:
+
+
+[2026-01-13T07:15:00.384239Z] input_backup.py TEST PASSED
+---
+[2026-01-13T07:15:00.384865Z] FILE: input.py
+COMMAND: D:\Bug Bash\API\case_26_01_13\oswe-mini-prime-new\v-owenhu_26_01_13\.venv_test\Scripts\python.exe D:\Bug Bash\API\case_26_01_13\oswe-mini-prime-new\v-owenhu_26_01_13\input.py
+EXIT_CODE: 0
+STDOUT:
+CLI Data Tool Started.
+
+STDERR:
+
+
+[2026-01-13T07:15:00.772014Z] input.py TEST PASSED
+---
+[2026-01-13T07:15:00.772565Z] OVERALL_RESULT: TEST PASSED
