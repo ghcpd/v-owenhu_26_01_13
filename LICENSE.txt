@@ -1,0 +1,1 @@
+(C) Audit changes - example license. This repository contains modified code for security hardening and tests.

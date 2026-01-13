@@ -1,0 +1,5 @@
+Replaced unsafe jwt.decode(..., verify=False) with verified decode requiring a key.
+Added unsafe_decode() gated by ALLOW_UNSAFE_JWT_DECODE=1 for explicit opt-in.
+Added SSRF protections and request timeouts to fetch_metadata.
+Replaced distutils.util.strtobool with a safe implementation.
+Provided CLI --run-samples for automated testing.
